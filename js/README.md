@@ -135,6 +135,14 @@ const transcript = await client.getConcallsTranscript({
   quarter: "q4_26",
 });
 
+// Transcript as JSON turns. speakers_identified is false while turns hold the raw
+// transcript with null speakers. include_words adds turns[].words (one extra credit).
+const transcriptJson = await client.getConcallsTranscriptJson({
+  symbol: "TCS",
+  quarter: "q4_26",
+  include_words: true,
+});
+
 // Alerts feed
 const alerts = await client.getAlerts({
   symbols: ["INFY"],
@@ -437,6 +445,7 @@ const finalJob = await client.submitBatchJobAndWait({
 - `getUpcomingConcalls`
 - `getConcallsDetail`
 - `getConcallsTranscript`
+- `getConcallsTranscriptJson`
 - `postConcallsTranscripts`
 - `getAlerts`
 - `getAccount`

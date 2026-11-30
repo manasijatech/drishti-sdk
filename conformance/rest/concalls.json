@@ -96,6 +96,47 @@
       }
     },
     {
+      "id": "concalls.transcript_json",
+      "call": { "method": "get_concalls_transcript_json", "args": { "quarter": "q4_26", "symbol": "TCS", "include_words": true } },
+      "response": {
+        "status": 200,
+        "json": {
+          "id": "c1",
+          "speakers_identified": true,
+          "sections": [{ "title": "Questions and Answers", "start_time": 1.5, "turn_index": 0 }],
+          "turns": [{
+            "index": 0, "speaker_name": "Moderator", "speaker_role": null, "start": 0.5, "end": 2.5,
+            "spoken_text": "Good morning.", "words": [{ "word": "Good", "start": 0.5, "end": 0.9 }]
+          }]
+        }
+      },
+      "expect_request": {
+        "method": "GET",
+        "path": "/v1/concalls/transcript/json",
+        "query": { "quarter": ["q4_26"], "symbol": ["TCS"], "include_words": ["true"] }
+      },
+      "expect_result": {
+        "id": "c1",
+        "speakers_identified": true,
+        "sections": [{ "title": "Questions and Answers", "start_time": 1.5, "turn_index": 0 }],
+        "turns": [{
+          "index": 0, "speaker_name": "Moderator", "speaker_role": null, "start": 0.5, "end": 2.5,
+          "spoken_text": "Good morning.", "words": [{ "word": "Good", "start": 0.5, "end": 0.9 }]
+        }]
+      }
+    },
+    {
+      "id": "concalls.transcript_json_by_id",
+      "call": { "method": "get_concalls_transcript_json", "args": { "id": "c1" } },
+      "response": { "status": 200, "json": { "id": "c1", "speakers_identified": false, "sections": [], "turns": [] } },
+      "expect_request": {
+        "method": "GET",
+        "path": "/v1/concalls/transcript/json",
+        "query": { "id": ["c1"] }
+      },
+      "expect_result": { "id": "c1", "speakers_identified": false, "sections": [], "turns": [] }
+    },
+    {
       "id": "concalls.transcripts_batch",
       "call": {
         "method": "post_concalls_transcripts",

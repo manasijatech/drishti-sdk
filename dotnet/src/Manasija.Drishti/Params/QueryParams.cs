@@ -229,6 +229,33 @@ public sealed record TranscriptParams(string Quarter) : QueryParams
         .Add("quarter", Quarter).Add("symbol", Symbol).Add("scrip_code", ScripCode);
 }
 
+/// <summary>
+/// Selects one concall transcript as JSON: <c>GET /v1/concalls/transcript/json</c>.
+/// Set <see cref="Id"/>, or <see cref="Quarter"/> with <see cref="Symbol"/> or <see cref="ScripCode"/>.
+/// </summary>
+public sealed record TranscriptJsonParams : QueryParams
+{
+    /// <summary>The conference call id.</summary>
+    public string? Id { get; init; }
+
+    /// <summary>The fiscal quarter, such as <c>q4_26</c>.</summary>
+    public string? Quarter { get; init; }
+
+    /// <summary>The NSE symbol.</summary>
+    public string? Symbol { get; init; }
+
+    /// <summary>The BSE scrip code.</summary>
+    public string? ScripCode { get; init; }
+
+    /// <summary>Adds word timestamps to each turn (<c>turns[].words</c>); costs one extra credit.</summary>
+    public bool? IncludeWords { get; init; }
+
+    /// <inheritdoc />
+    protected internal override void WriteTo(QueryBuilder query) => query
+        .Add("id", Id).Add("quarter", Quarter).Add("symbol", Symbol).Add("scrip_code", ScripCode)
+        .Add("include_words", IncludeWords);
+}
+
 /// <summary>Filters for <c>GET /v1/earnings/upcoming</c>.</summary>
 public sealed record UpcomingEarningsParams : QueryParams
 {

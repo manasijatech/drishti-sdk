@@ -142,6 +142,16 @@ export type SymbolQuarterTranscriptQueryParams = {
   quarter: string;
 };
 
+/** GET /v1/concalls/transcript/json. Pass `id`, or `symbol`/`scrip_code` with `quarter`. */
+export type ConcallTranscriptJsonQueryParams = {
+  id?: string;
+  symbol?: string;
+  scrip_code?: string;
+  quarter?: string;
+  /** Adds `turns[].words` (one extra credit). */
+  include_words?: boolean;
+};
+
 /** Optional `X-Alpha-Content-Retention` header for AI content routes. */
 export type ContentRetentionHeader = "none";
 

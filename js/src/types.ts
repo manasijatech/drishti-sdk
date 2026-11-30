@@ -263,6 +263,42 @@ export type ConcallArtifactUrlsResponse = {
   expires_in?: number | null;
 };
 
+export type ConcallTranscriptWord = {
+  word: string;
+  start: number;
+  end?: number | null;
+};
+
+export type ConcallTranscriptTurn = {
+  index: number;
+  speaker_name?: string | null;
+  speaker_role?: string | null;
+  start?: number | null;
+  end?: number | null;
+  spoken_text: string;
+  /** Only with `include_words: true`; null when the turn has no audio timing. */
+  words?: ConcallTranscriptWord[] | null;
+};
+
+export type ConcallTranscriptSection = {
+  title: string;
+  start_time?: number | null;
+  turn_index?: number | null;
+};
+
+export type ConcallTranscriptJsonResponse = {
+  id: string;
+  symbol?: string | null;
+  quarter?: string | null;
+  concall_scope?: string | null;
+  date?: string | null;
+  transcript_source?: string | null;
+  /** False while turns hold the raw transcript with null speaker_name and speaker_role. */
+  speakers_identified: boolean;
+  sections: ConcallTranscriptSection[];
+  turns: ConcallTranscriptTurn[];
+};
+
 export type PresignedUrlResponse = {
   url: string;
   expires_in?: number | null;

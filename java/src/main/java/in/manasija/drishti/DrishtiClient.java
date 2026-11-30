@@ -23,6 +23,7 @@ import in.manasija.drishti.params.IndexParams;
 import in.manasija.drishti.params.NewsParams;
 import in.manasija.drishti.params.QueryParams;
 import in.manasija.drishti.params.SymbolsMetadataParams;
+import in.manasija.drishti.params.TranscriptJsonParams;
 import in.manasija.drishti.params.TranscriptLookup;
 import in.manasija.drishti.params.TranscriptParams;
 import in.manasija.drishti.params.UpcomingConcallsParams;
@@ -870,6 +871,22 @@ public final class DrishtiClient {
      */
     public JsonNode getConcallsTranscript(TranscriptParams params) {
         return getJson("/v1/concalls/transcript", params);
+    }
+
+    /**
+     * Returns one concall's transcript as JSON turns: {@code GET /v1/concalls/transcript/json}.
+     *
+     * <p>Until speakers are diarized, {@code speakers_identified} is false and the turns hold the
+     * raw transcript with null speakers. {@link TranscriptJsonParams#includeWords(Boolean)} adds
+     * {@code turns[].words} for one extra credit.
+     *
+     * @param params the call id, or the quarter and company
+     * @return the transcript: {@code speakers_identified}, {@code sections} and {@code turns}
+     * @throws DrishtiApiException when the API returns an error status
+     * @throws DrishtiNetworkException when no response is received after all retries
+     */
+    public JsonNode getConcallsTranscriptJson(TranscriptJsonParams params) {
+        return getJson("/v1/concalls/transcript/json", params);
     }
 
     /**

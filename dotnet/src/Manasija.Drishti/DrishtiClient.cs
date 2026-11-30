@@ -308,6 +308,13 @@ public sealed class DrishtiClient : IDrishtiClient, IDisposable
     }
 
     /// <inheritdoc />
+    public Task<ConcallTranscriptJson?> GetConcallsTranscriptJsonAsync(TranscriptJsonParams parameters, CancellationToken cancellationToken = default)
+    {
+        Guard.NotNull(parameters, nameof(parameters));
+        return GetModelAsync<ConcallTranscriptJson>("/v1/concalls/transcript/json", parameters, cancellationToken);
+    }
+
+    /// <inheritdoc />
     public async Task<DataList<ConcallTranscriptLookupItem>?> PostConcallsTranscriptsAsync(
         IEnumerable<TranscriptLookup> items,
         CancellationToken cancellationToken = default)

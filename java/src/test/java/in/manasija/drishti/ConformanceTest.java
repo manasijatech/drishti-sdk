@@ -22,6 +22,7 @@ import in.manasija.drishti.params.IndexParams;
 import in.manasija.drishti.params.NewsParams;
 import in.manasija.drishti.params.SymbolsMetadataParams;
 import in.manasija.drishti.params.TranscriptLookup;
+import in.manasija.drishti.params.TranscriptJsonParams;
 import in.manasija.drishti.params.TranscriptParams;
 import in.manasija.drishti.params.UpcomingConcallsParams;
 import in.manasija.drishti.params.UpcomingEarningsParams;
@@ -213,6 +214,9 @@ class ConformanceTest {
             case "get_concalls_detail" -> client.getConcallsDetail(detailParams(args));
             case "get_concalls_transcript" -> client.getConcallsTranscript(new TranscriptParams(text(args, "quarter"))
                     .symbol(text(args, "symbol")).scripCode(text(args, "scrip_code")));
+            case "get_concalls_transcript_json" -> client.getConcallsTranscriptJson(new TranscriptJsonParams()
+                    .id(text(args, "id")).quarter(text(args, "quarter")).symbol(text(args, "symbol"))
+                    .scripCode(text(args, "scrip_code")).includeWords(bool(args, "include_words")));
             case "post_concalls_transcripts" -> {
                 List<TranscriptLookup> items = new ArrayList<>();
                 args.get("items").forEach(item -> items.add(

@@ -77,7 +77,7 @@ Filters are records from `Manasija.Drishti.Params`; anything left unset is not s
 | Symbols | `GetSymbolsAsync` (CSV), `GetSymbolsJsonAsync`, `GetSymbolsMetadataAsync` |
 | Announcements | `GetAnnouncementsAsync`, `GetAnnouncementsCategoriesAsync`, `GetAnnouncementsAttachmentsAsync`, `GetAnnouncementCitationPdfAsync` |
 | Earnings | `GetEarningsAsync`, `GetEarningsIndexAsync`, `GetEarningsDetailAsync`, `GetEarningsAttachmentsAsync`, `GetEarningsCitationPdfAsync`, `GetEarningsCitationPageAsync`, `GetUpcomingEarningsAsync` |
-| Concalls | `GetConcallsAsync`, `GetConcallsIndexAsync`, `GetConcallsDetailAsync`, `GetConcallsTranscriptAsync`, `PostConcallsTranscriptsAsync`, `GetConcallCitationPdfAsync`, `GetUpcomingConcallsAsync` |
+| Concalls | `GetConcallsAsync`, `GetConcallsIndexAsync`, `GetConcallsDetailAsync`, `GetConcallsTranscriptAsync`, `GetConcallsTranscriptJsonAsync`, `PostConcallsTranscriptsAsync`, `GetConcallCitationPdfAsync`, `GetUpcomingConcallsAsync` |
 | Alerts | `GetAlertsAsync` |
 | Daily summary | `PostDailySummaryAsync` |
 | Account | `GetAccountAsync`, `GetAccountLimitsAsync`, `GetAccountUsageAsync`, `GetAccountLedgerAsync` |

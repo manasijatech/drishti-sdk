@@ -21,6 +21,7 @@ import {
   type SymbolUniverseQueryParams,
   type SymbolQuarterQueryParams,
   type SymbolQuarterTranscriptQueryParams,
+  type ConcallTranscriptJsonQueryParams,
   type ConcallTranscriptBatchParams,
   type BatchJobIdParams,
   type DailySummaryParams,
@@ -43,6 +44,7 @@ import type {
   BatchResultLine,
   Concall,
   ConcallArtifactUrlsResponse,
+  ConcallTranscriptJsonResponse,
   ConcallTranscriptBatchResponse,
   UpcomingConcallDetail,
   UpcomingConcallListItem,
@@ -452,6 +454,16 @@ export class DrishtiClient {
 
   getConcallsTranscript(params: SymbolQuarterTranscriptQueryParams): Promise<ConcallArtifactUrlsResponse> {
     return this.get<ConcallArtifactUrlsResponse>("/v1/concalls/transcript", {
+      query: serializeQueryParams(params),
+    });
+  }
+
+  /**
+   * One concall's transcript as JSON turns. Until speakers are diarized, `speakers_identified`
+   * is false and turns hold the raw transcript with null speakers.
+   */
+  getConcallsTranscriptJson(params: ConcallTranscriptJsonQueryParams): Promise<ConcallTranscriptJsonResponse> {
+    return this.get<ConcallTranscriptJsonResponse>("/v1/concalls/transcript/json", {
       query: serializeQueryParams(params),
     });
   }
