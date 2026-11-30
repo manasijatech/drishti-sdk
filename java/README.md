@@ -74,7 +74,7 @@ anything left unset is not sent.
 | Symbols | `getSymbols` (CSV), `getSymbolsJson`, `getSymbolsMetadata` |
 | Announcements | `getAnnouncements`, `getAnnouncementsCategories`, `getAnnouncementsAttachments`, `getAnnouncementCitationPdf` |
 | Earnings | `getEarnings`, `getEarningsIndex`, `getEarningsDetail`, `getEarningsAttachments`, `getEarningsCitationPdf`, `getEarningsCitationPage`, `getUpcomingEarnings` |
-| Concalls | `getConcalls`, `getConcallsIndex`, `getConcallsDetail`, `getConcallsTranscript`, `postConcallsTranscripts`, `getConcallCitationPdf`, `getUpcomingConcalls` |
+| Concalls | `getConcalls`, `getConcallsIndex`, `getConcallsDetail`, `getConcallsTranscript`, `getConcallsTranscriptJson`, `postConcallsTranscripts`, `getConcallCitationPdf`, `getUpcomingConcalls` |
 | Alerts | `getAlerts` |
 | Daily summary | `postDailySummary` |
 | Account | `getAccount`, `getAccountLimits`, `getAccountUsage`, `getAccountLedger` |

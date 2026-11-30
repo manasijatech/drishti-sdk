@@ -180,6 +180,15 @@ public interface IDrishtiClient
     /// <returns>The URLs.</returns>
     Task<ConcallArtifactUrls?> GetConcallsTranscriptAsync(TranscriptParams parameters, CancellationToken cancellationToken = default);
 
+    /// <summary>
+    /// One concall's transcript as JSON turns: <c>GET /v1/concalls/transcript/json</c>. Until speakers
+    /// are diarized, <c>speakers_identified</c> is false and turns hold the raw transcript with null speakers.
+    /// </summary>
+    /// <param name="parameters">The call id, or the quarter and a symbol or scrip code.</param>
+    /// <param name="cancellationToken">Cancels the request.</param>
+    /// <returns>The transcript.</returns>
+    Task<ConcallTranscriptJson?> GetConcallsTranscriptJsonAsync(TranscriptJsonParams parameters, CancellationToken cancellationToken = default);
+
     /// <summary>Transcript URLs for several concalls: <c>POST /v1/concalls/transcripts</c>.</summary>
     /// <param name="items">Symbol and quarter pairs.</param>
     /// <param name="cancellationToken">Cancels the request.</param>

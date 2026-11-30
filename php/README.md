@@ -59,7 +59,7 @@ Method names match the JS SDK. Arguments are camelCase named arguments, and list
 | Symbols | `getSymbols`, `getSymbolsMetadata` |
 | Announcements | `getAnnouncements`, `getAnnouncementsCategories`, `getAnnouncementsAttachments`, `getAnnouncementCitationPdf` |
 | Earnings | `getEarnings`, `getEarningsIndex`, `getEarningsDetail`, `getEarningsAttachments`, `getEarningsCitationPdf`, `getEarningsCitationPage`, `getUpcomingEarnings` |
-| Concalls | `getConcalls`, `getConcallsIndex`, `getConcallsDetail`, `getConcallsTranscript`, `postConcallsTranscripts`, `getConcallCitationPdf`, `getUpcomingConcalls` |
+| Concalls | `getConcalls`, `getConcallsIndex`, `getConcallsDetail`, `getConcallsTranscript`, `getConcallsTranscriptJson`, `postConcallsTranscripts`, `getConcallCitationPdf`, `getUpcomingConcalls` |
 | Alerts | `getAlerts` |
 | Daily summary | `postDailySummary` |
 | Account | `getAccount`, `getAccountLimits`, `getAccountUsage`, `getAccountLedger` |

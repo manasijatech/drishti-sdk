@@ -236,6 +236,19 @@ class SymbolQuarterTranscriptQueryParams(BaseModel):
         return _format_query_params(self.model_dump(exclude_none=True))
 
 
+class ConcallTranscriptJsonQueryParams(BaseModel):
+    """GET /v1/concalls/transcript/json. Pass id, or symbol/scrip_code with quarter."""
+
+    id: str | None = None
+    symbol: str | None = None
+    scrip_code: str | None = None
+    quarter: str | None = None
+    include_words: bool | None = None
+
+    def to_query_params(self) -> dict[str, Any] | None:
+        return _format_query_params(self.model_dump(exclude_none=True))
+
+
 ContentRetentionHeader = Literal["none"]
 
 

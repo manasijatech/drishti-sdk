@@ -302,6 +302,11 @@ public sealed class ConformanceTests
             {
                 Symbol = Str(a, "symbol"), ScripCode = Str(a, "scrip_code"),
             }),
+            "get_concalls_transcript_json" => await client.GetConcallsTranscriptJsonAsync(new TranscriptJsonParams
+            {
+                Id = Str(a, "id"), Quarter = Str(a, "quarter"), Symbol = Str(a, "symbol"),
+                ScripCode = Str(a, "scrip_code"), IncludeWords = Bool(a, "include_words"),
+            }),
             "post_concalls_transcripts" => await client.PostConcallsTranscriptsAsync(
                 a.GetProperty("items").EnumerateArray().Select(i => new TranscriptLookup(Str(i, "symbol")!, Str(i, "quarter")!)).ToList()),
             "get_alerts" => await client.GetAlertsAsync(new AlertsParams

@@ -569,6 +569,30 @@ final class DrishtiClient
     }
 
     /**
+     * GET /v1/concalls/transcript/json. Pass $id, or $symbol/$scripCode with $quarter.
+     *
+     * Until speakers are diarized, speakers_identified is false and turns hold the raw transcript
+     * with null speakers. $includeWords adds turns[].words (one extra credit).
+     *
+     * @return array<string, mixed>|null
+     */
+    public function getConcallsTranscriptJson(
+        ?string $quarter = null,
+        ?string $symbol = null,
+        ?string $scripCode = null,
+        ?string $id = null,
+        ?bool $includeWords = null,
+    ): ?array {
+        return $this->getArray('/v1/concalls/transcript/json', [
+            'id' => $id,
+            'quarter' => $quarter,
+            'symbol' => $symbol,
+            'scrip_code' => $scripCode,
+            'include_words' => $includeWords,
+        ]);
+    }
+
+    /**
      * POST /v1/concalls/transcripts.
      *
      * @param list<array{symbol: string, quarter: string}> $items

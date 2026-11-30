@@ -288,6 +288,42 @@ class ConcallArtifactUrlsResponse(TypedDict, total=False):
     expires_in: int | None
 
 
+class ConcallTranscriptWord(TypedDict):
+    word: str
+    start: float
+    end: float | None
+
+
+class ConcallTranscriptTurn(TypedDict, total=False):
+    index: int
+    speaker_name: str | None
+    speaker_role: str | None
+    start: float | None
+    end: float | None
+    spoken_text: str
+    words: list[ConcallTranscriptWord] | None
+    """Only with include_words=True; None when the turn has no audio timing."""
+
+
+class ConcallTranscriptSection(TypedDict):
+    title: str
+    start_time: float | None
+    turn_index: int | None
+
+
+class ConcallTranscriptJsonResponse(TypedDict, total=False):
+    id: str
+    symbol: str | None
+    quarter: str | None
+    concall_scope: str | None
+    date: str | None
+    transcript_source: str | None
+    speakers_identified: bool
+    """False while turns hold the raw transcript with null speaker_name and speaker_role."""
+    sections: list[ConcallTranscriptSection]
+    turns: list[ConcallTranscriptTurn]
+
+
 class PresignedUrlResponse(TypedDict):
     url: str
     expires_in: int | None

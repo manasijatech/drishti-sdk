@@ -33,6 +33,7 @@ from drishti_sdk.params import (
     SymbolUniverseQueryParams,
     SymbolQuarterQueryParams,
     SymbolQuarterTranscriptQueryParams,
+    ConcallTranscriptJsonQueryParams,
     UpcomingConcallsQueryParams,
     UpcomingEarningsQueryParams,
     coerce_query_params,
@@ -52,6 +53,7 @@ from drishti_sdk.types import (
     BatchResultLine,
     Concall,
     ConcallArtifactUrlsResponse,
+    ConcallTranscriptJsonResponse,
     ConcallTranscriptBatchResponse,
     JsonValue,
     LedgerListResponse,
@@ -581,6 +583,29 @@ class DrishtiClient:
             quarter=quarter,
         )
         return self.get("/v1/concalls/transcript", params=coerce_query_params(params), path_params=None)
+
+    def get_concalls_transcript_json(
+        self,
+        *,
+        id: str | None = None,
+        quarter: str | None = None,
+        symbol: str | None = None,
+        scrip_code: str | None = None,
+        include_words: bool | None = None,
+    ) -> ConcallTranscriptJsonResponse:
+        """One concall's transcript as JSON turns. Pass id, or symbol/scrip_code with quarter.
+
+        Until speakers are diarized, speakers_identified is False and turns hold the raw
+        transcript with null speakers. include_words=True adds turns[].words (one extra credit).
+        """
+        params = ConcallTranscriptJsonQueryParams(
+            id=id,
+            symbol=symbol,
+            scrip_code=scrip_code,
+            quarter=quarter,
+            include_words=include_words,
+        )
+        return self.get("/v1/concalls/transcript/json", params=coerce_query_params(params), path_params=None)
 
     def post_concalls_transcripts(
         self,

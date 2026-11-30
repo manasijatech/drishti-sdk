@@ -105,6 +105,14 @@ with DrishtiClient(api_key="YOUR_API_KEY") as client:
         quarter="q4_26",
     )
 
+    # Transcript as JSON turns. speakers_identified is False while turns hold the raw
+    # transcript with null speakers. include_words=True adds turns[].words (one extra credit).
+    transcript_json = client.get_concalls_transcript_json(
+        symbol="TCS",
+        quarter="q4_26",
+        include_words=True,
+    )
+
     alerts = client.get_alerts(
         symbols=["INFY"],
         important=True,
@@ -324,6 +332,7 @@ final_job = client.submit_batch_job_and_wait(
 - `get_upcoming_concalls`
 - `get_concalls_detail`
 - `get_concalls_transcript`
+- `get_concalls_transcript_json`
 - `post_concalls_transcripts`
 - `get_alerts`
 - `get_account`

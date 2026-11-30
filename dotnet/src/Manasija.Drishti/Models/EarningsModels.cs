@@ -164,6 +164,93 @@ public sealed class ConcallArtifactUrls(JsonElement json) : DrishtiObject(json)
     public long? ExpiresIn => GetInt64("expires_in");
 }
 
+/// <summary>One concall's transcript as JSON turns.</summary>
+/// <param name="json">The JSON value.</param>
+[JsonConverter(typeof(DrishtiObjectConverterFactory))]
+public sealed class ConcallTranscriptJson(JsonElement json) : DrishtiObject(json)
+{
+    /// <summary>The concall id.</summary>
+    public string? Id => GetString("id");
+
+    /// <summary>The NSE symbol.</summary>
+    public string? Symbol => GetString("symbol");
+
+    /// <summary>The fiscal quarter.</summary>
+    public string? Quarter => GetString("quarter");
+
+    /// <summary>
+    /// True when turns are attributed to speakers; false while they hold the raw transcript with
+    /// null speaker name and role.
+    /// </summary>
+    public bool? SpeakersIdentified => GetBoolean("speakers_identified");
+
+    /// <summary>Sections, starting with Presentation.</summary>
+    public IReadOnlyList<ConcallTranscriptSection> Sections => GetList<ConcallTranscriptSection>("sections");
+
+    /// <summary>The transcript turns.</summary>
+    public IReadOnlyList<ConcallTranscriptTurn> Turns => GetList<ConcallTranscriptTurn>("turns");
+}
+
+/// <summary>One section of a concall transcript.</summary>
+/// <param name="json">The JSON value.</param>
+[JsonConverter(typeof(DrishtiObjectConverterFactory))]
+public sealed class ConcallTranscriptSection(JsonElement json) : DrishtiObject(json)
+{
+    /// <summary>The section title.</summary>
+    public string? Title => GetString("title");
+
+    /// <summary>Start time in seconds.</summary>
+    public double? StartTime => GetDouble("start_time");
+
+    /// <summary>Index of the turn where the section starts.</summary>
+    public long? TurnIndex => GetInt64("turn_index");
+}
+
+/// <summary>One turn of a concall transcript.</summary>
+/// <param name="json">The JSON value.</param>
+[JsonConverter(typeof(DrishtiObjectConverterFactory))]
+public sealed class ConcallTranscriptTurn(JsonElement json) : DrishtiObject(json)
+{
+    /// <summary>Zero-based position of the turn.</summary>
+    public long? Index => GetInt64("index");
+
+    /// <summary>The speaker name; null when unknown or not yet diarized.</summary>
+    public string? SpeakerName => GetString("speaker_name");
+
+    /// <summary>The speaker role when known.</summary>
+    public string? SpeakerRole => GetString("speaker_role");
+
+    /// <summary>Start time in seconds; null for PDF-only transcripts.</summary>
+    public double? Start => GetDouble("start");
+
+    /// <summary>End time in seconds; null for PDF-only transcripts.</summary>
+    public double? End => GetDouble("end");
+
+    /// <summary>The spoken text.</summary>
+    public string? SpokenText => GetString("spoken_text");
+
+    /// <summary>
+    /// Word timestamps, only with <c>include_words</c>; empty when not
+    /// requested or when the turn has no audio timing.
+    /// </summary>
+    public IReadOnlyList<ConcallTranscriptWord> Words => GetList<ConcallTranscriptWord>("words");
+}
+
+/// <summary>One word of a concall transcript, with its timing.</summary>
+/// <param name="json">The JSON value.</param>
+[JsonConverter(typeof(DrishtiObjectConverterFactory))]
+public sealed class ConcallTranscriptWord(JsonElement json) : DrishtiObject(json)
+{
+    /// <summary>The word.</summary>
+    public string? Word => GetString("word");
+
+    /// <summary>Start time in seconds.</summary>
+    public double? Start => GetDouble("start");
+
+    /// <summary>End time in seconds.</summary>
+    public double? End => GetDouble("end");
+}
+
 /// <summary>One result of a batch transcript lookup.</summary>
 /// <param name="json">The JSON value.</param>
 [JsonConverter(typeof(DrishtiObjectConverterFactory))]
