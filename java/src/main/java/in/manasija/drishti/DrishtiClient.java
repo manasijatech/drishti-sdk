@@ -880,6 +880,10 @@ public final class DrishtiClient {
      * raw transcript with null speakers. {@link TranscriptJsonParams#includeWords(Boolean)} adds
      * {@code turns[].words} for one extra credit.
      *
+     * <p>Each turn has {@code speaker_name}, {@code speaker_type} ({@code moderator},
+     * {@code management}, {@code analyst}, {@code host} or null), {@code speaker_role} (the job
+     * title only) and {@code speaker_org} (the speaker's firm).
+     *
      * @param params the call id, or the quarter and company
      * @return the transcript: {@code speakers_identified}, {@code sections} and {@code turns}
      * @throws DrishtiApiException when the API returns an error status

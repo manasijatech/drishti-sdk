@@ -105,7 +105,7 @@
           "speakers_identified": true,
           "sections": [{ "title": "Questions and Answers", "start_time": 1.5, "turn_index": 0 }],
           "turns": [{
-            "index": 0, "speaker_name": "Moderator", "speaker_role": null, "start": 0.5, "end": 2.5,
+            "index": 0, "speaker_name": "Moderator", "speaker_type": "moderator", "speaker_role": null, "speaker_org": null, "start": 0.5, "end": 2.5,
             "spoken_text": "Good morning.", "words": [{ "word": "Good", "start": 0.5, "end": 0.9 }]
           }]
         }
@@ -120,7 +120,7 @@
         "speakers_identified": true,
         "sections": [{ "title": "Questions and Answers", "start_time": 1.5, "turn_index": 0 }],
         "turns": [{
-          "index": 0, "speaker_name": "Moderator", "speaker_role": null, "start": 0.5, "end": 2.5,
+          "index": 0, "speaker_name": "Moderator", "speaker_type": "moderator", "speaker_role": null, "speaker_org": null, "start": 0.5, "end": 2.5,
           "spoken_text": "Good morning.", "words": [{ "word": "Good", "start": 0.5, "end": 0.9 }]
         }]
       }

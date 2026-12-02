@@ -59,7 +59,7 @@ pip install drishti-sdk
 | Upcoming concalls | `getUpcomingConcalls(params?)` | `get_upcoming_concalls(...)` |
 | Concalls detail | `getConcallsDetail({ symbol?, scrip_code?, quarter, detailed? })` | `get_concalls_detail(...)` |
 | Concall transcript/audio URLs | `getConcallsTranscript({ symbol?, scrip_code?, quarter })` | `get_concalls_transcript(...)` |
-| Concall transcript as JSON turns (`speakers_identified`; `include_words` adds `turns[].words`, +1 credit) | `getConcallsTranscriptJson({ id?, symbol?, scrip_code?, quarter?, include_words? })` | `get_concalls_transcript_json(...)` |
+| Concall transcript as JSON turns (`speakers_identified`; turns carry `speaker_type`, `speaker_role` (job title), `speaker_org`; `include_words` adds `turns[].words`, +1 credit) | `getConcallsTranscriptJson({ id?, symbol?, scrip_code?, quarter?, include_words? })` | `get_concalls_transcript_json(...)` |
 | Batch concall transcripts | `postConcallsTranscripts({ items })` | `post_concalls_transcripts(...)` |
 | Alerts list | `getAlerts(params?)` | `get_alerts(...)` |
 | Account detail | `getAccount()` | `get_account()` |
