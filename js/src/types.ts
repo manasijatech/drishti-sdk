@@ -269,10 +269,17 @@ export type ConcallTranscriptWord = {
   end?: number | null;
 };
 
+export type ConcallSpeakerType = "moderator" | "management" | "analyst" | "host";
+
 export type ConcallTranscriptTurn = {
   index: number;
   speaker_name?: string | null;
+  /** Who the speaker is on the call; null when unknown. */
+  speaker_type?: ConcallSpeakerType | null;
+  /** Job title only, such as "Chief Financial Officer"; never a speaker type. Null when unknown. */
   speaker_role?: string | null;
+  /** The speaker's firm, such as "ICICI Securities" or "Individual investor"; null when unknown. */
+  speaker_org?: string | null;
   start?: number | null;
   end?: number | null;
   spoken_text: string;
@@ -293,7 +300,7 @@ export type ConcallTranscriptJsonResponse = {
   concall_scope?: string | null;
   date?: string | null;
   transcript_source?: string | null;
-  /** False while turns hold the raw transcript with null speaker_name and speaker_role. */
+  /** False while turns hold the raw transcript with null speaker fields. */
   speakers_identified: boolean;
   sections: ConcallTranscriptSection[];
   turns: ConcallTranscriptTurn[];

@@ -294,10 +294,18 @@ class ConcallTranscriptWord(TypedDict):
     end: float | None
 
 
+ConcallSpeakerType: TypeAlias = Literal["moderator", "management", "analyst", "host"]
+
+
 class ConcallTranscriptTurn(TypedDict, total=False):
     index: int
     speaker_name: str | None
+    speaker_type: ConcallSpeakerType | None
+    """Who the speaker is on the call; None when unknown."""
     speaker_role: str | None
+    """Job title only, such as "Chief Financial Officer"; never a speaker type. None when unknown."""
+    speaker_org: str | None
+    """The speaker's firm, such as "ICICI Securities" or "Individual investor"; None when unknown."""
     start: float | None
     end: float | None
     spoken_text: str
@@ -319,7 +327,7 @@ class ConcallTranscriptJsonResponse(TypedDict, total=False):
     date: str | None
     transcript_source: str | None
     speakers_identified: bool
-    """False while turns hold the raw transcript with null speaker_name and speaker_role."""
+    """False while turns hold the raw transcript with null speaker fields."""
     sections: list[ConcallTranscriptSection]
     turns: list[ConcallTranscriptTurn]
 

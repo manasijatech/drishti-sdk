@@ -574,6 +574,9 @@ final class DrishtiClient
      * Until speakers are diarized, speakers_identified is false and turns hold the raw transcript
      * with null speakers. $includeWords adds turns[].words (one extra credit).
      *
+     * Each turn has speaker_name, speaker_type (moderator, management, analyst, host or null),
+     * speaker_role (the job title only) and speaker_org (the speaker's firm).
+     *
      * @return array<string, mixed>|null
      */
     public function getConcallsTranscriptJson(

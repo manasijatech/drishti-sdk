@@ -143,6 +143,12 @@ const transcriptJson = await client.getConcallsTranscriptJson({
   include_words: true,
 });
 
+// Each turn has speaker_type ("moderator", "management", "analyst", "host" or null),
+// speaker_role (job title only) and speaker_org (the speaker's firm).
+for (const turn of transcriptJson.turns) {
+  console.log(turn.speaker_name, turn.speaker_type, turn.speaker_role, turn.speaker_org);
+}
+
 // Alerts feed
 const alerts = await client.getAlerts({
   symbols: ["INFY"],

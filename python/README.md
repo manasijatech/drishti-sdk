@@ -113,6 +113,11 @@ with DrishtiClient(api_key="YOUR_API_KEY") as client:
         include_words=True,
     )
 
+    # Each turn has speaker_type ("moderator", "management", "analyst", "host" or None),
+    # speaker_role (job title only) and speaker_org (the speaker's firm).
+    for turn in transcript_json["turns"]:
+        print(turn["speaker_name"], turn["speaker_type"], turn["speaker_role"], turn["speaker_org"])
+
     alerts = client.get_alerts(
         symbols=["INFY"],
         important=True,

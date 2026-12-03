@@ -180,7 +180,7 @@ public sealed class ConcallTranscriptJson(JsonElement json) : DrishtiObject(json
 
     /// <summary>
     /// True when turns are attributed to speakers; false while they hold the raw transcript with
-    /// null speaker name and role.
+    /// null speaker fields.
     /// </summary>
     public bool? SpeakersIdentified => GetBoolean("speakers_identified");
 
@@ -217,8 +217,23 @@ public sealed class ConcallTranscriptTurn(JsonElement json) : DrishtiObject(json
     /// <summary>The speaker name; null when unknown or not yet diarized.</summary>
     public string? SpeakerName => GetString("speaker_name");
 
-    /// <summary>The speaker role when known.</summary>
+    /// <summary>
+    /// Who the speaker is on the call: <c>moderator</c>, <c>management</c>,
+    /// <c>analyst</c> or <c>host</c>; null when unknown.
+    /// </summary>
+    public string? SpeakerType => GetString("speaker_type");
+
+    /// <summary>
+    /// The job title only, such as "Chief Financial Officer"; never a speaker
+    /// type. Null when unknown.
+    /// </summary>
     public string? SpeakerRole => GetString("speaker_role");
+
+    /// <summary>
+    /// The speaker's firm, such as "ICICI Securities" or "Individual investor";
+    /// null when unknown.
+    /// </summary>
+    public string? SpeakerOrg => GetString("speaker_org");
 
     /// <summary>Start time in seconds; null for PDF-only transcripts.</summary>
     public double? Start => GetDouble("start");
